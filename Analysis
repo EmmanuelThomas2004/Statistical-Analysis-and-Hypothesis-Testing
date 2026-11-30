@@ -1,0 +1,145 @@
+C:\Users\emman\PycharmProjects\PythonProject5\.venv\Scripts\python.exe C:\Users\emman\PycharmProjects\PythonProject5\Usersdata.py 
+Mean : 23800.0
+Median : 20000.0
+Mode : 0     8000
+1     9000
+2    12000
+3    16000
+4    18000
+5    22000
+6    25000
+7    31000
+8    45000
+9    52000
+Name: Salary, dtype: int64
+Range: 44000
+Lower quartile, Upper Quartile: -11750.0 54250.0
+Outlier values : Empty DataFrame
+Columns: [Customer_ID, Age, City, Department, Salary]
+Index: []
+Frequency : Salary
+25000    1
+18000    1
+9000     1
+45000    1
+22000    1
+12000    1
+52000    1
+16000    1
+8000     1
+31000    1
+Name: count, dtype: int64
+Cumsum : Salary
+25000     1
+18000     2
+9000      3
+45000     4
+22000     5
+12000     6
+52000     7
+16000     8
+8000      9
+31000    10
+Name: count, dtype: int64
+****************************** Module 2 ******************************
+  Customer_ID  Age       City   Department  Salary    ZScore
+0        C001   22      Kochi  Electronics   25000  0.084777
+1        C002   35     Mumbai      Fashion   18000 -0.409753
+2        C003   28    Chennai      Grocery    9000 -1.045577
+3        C004   42  Bengaluru  Electronics   45000  1.497719
+4        C005   31      Kochi      Fashion   22000 -0.127165
+5        C006   25  Hyderabad      Grocery   12000 -0.833636
+6        C007   38     Mumbai  Electronics   52000  1.992249
+7        C008   29    Chennai      Fashion   16000 -0.551048
+8        C009   45      Kochi      Grocery    8000 -1.116225
+9        C010   24  Bengaluru  Electronics   31000  0.508659
+Skewness : 0.9543574290219269
+68.26894921370858 : 8879.469774092402 - 38720.5302259076
+****************************** Module 3 ******************************
+  Customer_ID  Age   City   Department  Salary    ZScore
+0        C001   22  Kochi  Electronics   25000  0.084777
+  Customer_ID  Age    City   Department  Salary    ZScore
+6        C007   38  Mumbai  Electronics   52000  1.992249
+  Customer_ID  Age     City Department  Salary    ZScore
+7        C008   29  Chennai    Fashion   16000 -0.551048
+  Customer_ID  Age       City   Department  Salary    ZScore
+9        C010   24  Bengaluru  Electronics   31000  0.508659
+  Customer_ID  Age       City Department  Salary    ZScore
+5        C006   25  Hyderabad    Grocery   12000 -0.833636
+########## Systematic Sampling ##########
+  Customer_ID  Age       City   Department  Salary    ZScore
+3        C004   42  Bengaluru  Electronics   45000  1.497719
+6        C007   38     Mumbai  Electronics   52000  1.992249
+9        C010   24  Bengaluru  Electronics   31000  0.508659
+########## Cluster Sampling ##########
+  Customer_ID  Age    City   Department  Salary    ZScore
+1        C002   35  Mumbai      Fashion   18000 -0.409753
+6        C007   38  Mumbai  Electronics   52000  1.992249
+  Customer_ID  Age       City Department  Salary    ZScore
+5        C006   25  Hyderabad    Grocery   12000 -0.833636
+  Customer_ID  Age     City Department  Salary    ZScore
+2        C003   28  Chennai    Grocery    9000 -1.045577
+7        C008   29  Chennai    Fashion   16000 -0.551048
+1       Mumbai
+5    Hyderabad
+2      Chennai
+Name: City, dtype: str
+########## Sampling Distribution ##########
+Standerd error: 8649.150978647196
+4.620321928772292
+Reject hypo
+########## Indepedent ttest ##########
+3.614031611621005
+Reject hypo
+########## One paired ttest ##########
+-14.279132222277257
+Reject hypo
+########## Anova ##########
+15.542168674698795
+Reject hypo
+########## Chi-Square Test of Independence ##########
+1.6666666666666665
+[[1.5 1.5 2. ]
+ [1.5 1.5 2. ]]
+Not Reject hypo
+########## Chi-Square Goodness-of-Fit Test ##########
+14.285714285714286
+Reject hypo
+########## Corelation ##########
+0.994100243495417
+########## Spearman Rank Correlation ##########
+0.4642857142857144
+                 Sales  Advertising     Price  Satisfaction
+Sales         1.000000     1.000000 -1.000000      0.907115
+Advertising   1.000000     1.000000 -1.000000      0.907115
+Price        -1.000000    -1.000000  1.000000     -0.907115
+Satisfaction  0.907115     0.907115 -0.907115      1.000000
+Traceback (most recent call last):
+  File "C:\Users\emman\PycharmProjects\PythonProject5\Usersdata.py", line 145, in <module>
+    result = df.groupby("Group").agg(
+        TotalCustomers = ("Customer_ID", "count"),
+        TotalPurchase = ('Converted',lambda x: (x > 0).sum()),
+        Salary = ("Salary", "sum")
+    )
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\groupby\generic.py", line 2275, in aggregate
+    result = op.agg()
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\apply.py", line 350, in agg
+    return self.agg_dict_like()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\apply.py", line 582, in agg_dict_like
+    return self.agg_or_apply_dict_like(op_name="agg")
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\apply.py", line 1906, in agg_or_apply_dict_like
+    result_index, result_data = self.compute_dict_like(
+                                ~~~~~~~~~~~~~~~~~~~~~~^
+        op_name, selected_obj, selection, kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\apply.py", line 621, in compute_dict_like
+    func = self.normalize_dictlike_arg(op_name, selected_obj, func)
+  File "C:\Users\emman\PycharmProjects\PythonProject5\.venv\Lib\site-packages\pandas\core\apply.py", line 848, in normalize_dictlike_arg
+    raise KeyError(f"Label(s) {list(cols)} do not exist")
+KeyError: "Label(s) ['Converted'] do not exist"
+
+Process finished with exit code 1
